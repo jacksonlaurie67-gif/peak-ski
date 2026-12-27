@@ -1,0 +1,31 @@
+# Every setting there is. On a host you type them in under "Environment".
+# On your own computer: copy this file, call the copy  .env  and fill in what you need.
+# Never put real keys into a file that you upload somewhere.
+
+# the address of the website, with https:// and without a slash at the end
+PUBLIC_URL=
+# any long random text
+APP_SECRET=
+# the e-mail of the account that gets the owner menu
+OWNER_EMAIL=
+# who runs the website, and where people can write to. Shown on the privacy page and in the rules
+OPERATOR_NAME=
+CONTACT_EMAIL=
+# where the data is kept. It has to survive restarts
+DATA_DIR=data
+# 0 lets children in when a parent says yes. 13 means nobody under 13 gets an account
+MIN_AGE=0
+
+# e-mails, from resend.com
+RESEND_API_KEY=
+MAIL_FROM=PEAK <hello@your-domain.com>
+
+# the Google button, from console.cloud.google.com
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# payments, from dashboard.stripe.com. Keys that start with sk_test_ never move real money
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+# only with a live key: 1 means yes, take real money
+PAYMENTS_LIVE=0

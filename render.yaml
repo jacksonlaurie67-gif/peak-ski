@@ -1,0 +1,44 @@
+# tells Render how to run PEAK. In Render: New, Blueprint, then pick your repository
+services:
+  - type: web
+    name: peak
+    runtime: node
+    # the smallest plan that never sleeps and can keep a disk
+    plan: 0.5c-512mb
+    # where the server stands: oregon, ohio, virginia, frankfurt or singapore. It can't be changed later
+    region: virginia
+    buildCommand: echo "nothing to install"
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    # accounts, POW and scores live here. Without this disk everything is gone after a restart
+    disk:
+      name: peak-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_SECRET
+        generateValue: true
+      # whose account gets the owner menu
+      - key: OWNER_EMAIL
+        sync: false
+      # who runs the website, for the privacy page and the rules
+      - key: OPERATOR_NAME
+        sync: false
+      # everything below can wait
+      - key: PUBLIC_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
